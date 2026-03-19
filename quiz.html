@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>한자 1급 정복 퀴즈</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; display: flex; flex-direction: column; align-items: center; background-color: #f4f7f6; }
+        .card { background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); text-align: center; width: 300px; margin-top: 50px; }
+        .kanji { font-size: 80px; margin-bottom: 20px; color: #2c3e50; }
+        input { padding: 10px; width: 80%; margin-bottom: 10px; border: 1px solid #ddd; border-radius: 5px; }
+        button { padding: 10px 20px; background-color: #3498db; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background-color: #2980b9; }
+        #feedback { margin-top: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h2>어문회 1급 한자 퀴즈</h2>
+    <div class="card">
+        <div id="kanji-display" class="kanji">漢</div>
+        <input type="text" id="user-input" placeholder="뜻과 음을 입력 (예: 한나라 한)" onkeypress="if(event.keyCode==13) checkAnswer()">
+        <br>
+        <button onclick="checkAnswer()">정답 확인</button>
+        <div id="feedback"></div>
+    </div>
+
+    <script>
+        // 실제 구현 시에는 1급 한자 데이터를 JSON 형태로 더 많이 추가해야 합니다.
+        const kanjiList = [
+            { kanji: "𠔠", answer: "구기 작" }, // 1급 예시
+            { kanji: "檠", answer: "도지개 경" },
+            { kanji: "櫶", answer: "나무이름 헌" },
+            { kanji: "鸞", answer: "난새 란" }
+        ];
+
+        let currentIndex = 0;
+
+        function nextQuestion() {
+            currentIndex = Math.floor(Math.random() * kanjiList.length);
+            document.getElementById('kanji-display').innerText = kanjiList[currentIndex].kanji;
+            document.getElementById('user-input').value = "";
+            document.getElementById('feedback').innerText = "";
+        }
+
+        function checkAnswer() {
+            const userInput = document.getElementById('user-input').value.trim();
+            const feedback = document.getElementById('feedback');
+            
+            if (userInput === kanjiList[currentIndex].answer) {
+                feedback.style.color = "green";
+                feedback.innerText = "정답입니다! 🎉";
+                setTimeout(nextQuestion, 1500);
+            } else {
+                feedback.style.color = "red";
+                feedback.innerText = `틀렸습니다. 정답: ${kanjiList[currentIndex].answer}`;
+            }
+        }
+
+        // 첫 문제 시작
+        nextQuestion();
+    </script>
+</body>
+</html>
